@@ -4,7 +4,7 @@ export class PayloadManagement
 {
     getCreateOrCheckUserPayload()
     {
-        return new AuthPayload("yibanathi@gmail.com", "yiba24!");
+        return new AuthPayload("lizwi@gmail.com", "lizwi24!");
     }
 
     getInvalidEmailPayload()
