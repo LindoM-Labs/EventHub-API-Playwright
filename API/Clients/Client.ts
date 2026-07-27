@@ -21,4 +21,44 @@ export class Client
             });
     }
 
+    async listAllEvents(
+        token: string,
+        filters?:
+        {
+            city?: string;
+            category?: string;
+            search?: string;
+        }
+    ){
+       const queryParams = new URLSearchParams();
+
+       if(filters?.city){
+        queryParams.append('city',filters.city);
+       }
+
+       if(filters?.category){
+        queryParams.append('category', filters.category);
+       }
+
+       if(filters?.search){
+        queryParams.append('search', filters.search);
+       }
+
+       const url = queryParams.toString()
+                  ? `https://api.eventhub.rahulshettyacademy.com/api/events?${queryParams}`
+                  : 'https://api.eventhub.rahulshettyacademy.com/api/events';
+
+        return await this.request.get(url,
+            {
+                headers:
+                        {
+                            'Content-Type': 'application/json',
+                             Authorization: `Bearer ${token}`
+
+                        }
+            });
+                
+    }
+    
+
 }

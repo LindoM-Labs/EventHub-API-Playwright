@@ -17,4 +17,16 @@ export class Services
     async userLogin(payload: AuthPayload){
         return await this.client.login(payload);
     }
+
+    async getEvents(
+    token: string,
+    filters?: 
+            {
+                city?: string;
+                category?: string;
+                search?: string;
+            }
+    ) {
+        return await this.client.listAllEvents(token, filters);
+      }
 }

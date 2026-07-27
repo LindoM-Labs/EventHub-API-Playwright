@@ -1,8 +1,18 @@
-import { test } from '@playwright/test';
+import { APIRequestContext, test } from '@playwright/test';
 import { PayloadManagement } from '../API/Utils/PayloadManagement';
 
 import {Services} from '../API/Services/Services';
 import { ResponseHandler } from '../API/Utils/ResponseHandler';
+let token: string;
+
+export async function getToken(request: APIRequestContext ): Promise<string>{
+  const authServices = new Services(request);
+  const loginCredentialsPayload = new PayloadManagement().getValidLoginCredentialsPayload();
+  const response = await authServices.userLogin(loginCredentialsPayload);
+  const jsonResponse = await response.json();
+  return jsonResponse.token;
+}
+
 
 test('@auth Create new User test', async ({ request }) => {
   const authServices = new Services(request);
@@ -78,7 +88,7 @@ test('@auth Login Valid Credentials test', async ({ request }) => {
   const authServices = new Services(request);
   const loginCredentialsPayload = new PayloadManagement().getValidLoginCredentialsPayload();
   const response = await authServices.userLogin(loginCredentialsPayload);
-  
+
 
   await ResponseHandler.validateLogin(response);
 
@@ -121,6 +131,55 @@ test('@auth Empty Login Credentials test', async ({ request }) => {
   
 
   await ResponseHandler.validateEmptyCredentials(response);
+
+});
+
+test('@EventManagement Get all Events test', async ({ request }) => {
+  
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const response = await eventsServices.getEvents(token);
+  
+  await ResponseHandler.validateEvents(response);
+
+});
+
+test('@EventManagement Get Events by City test', async ({ request }) => {
+  
+  token = await getToken(request);
+  const city = 'Delhi';
+  const eventsServices = new Services(request);
+  const response = await eventsServices.getEvents(token, {
+    city: city
+  });
+  
+  await ResponseHandler.validateEventsByCity(response, city);
+
+});
+
+test('@EventManagement Get Events by Category test', async ({ request }) => {
+  
+  token = await getToken(request);
+  const category = 'Festival';
+  const eventsServices = new Services(request);
+  const response = await eventsServices.getEvents(token, {
+    category: category
+  });
+  
+  await ResponseHandler.validateEventsByCategory(response, category);
+
+});
+
+test('@EventManagement Get Events by Search test', async ({ request }) => {
+  
+  token = await getToken(request);
+  const searchTerm = 'Dome';
+  const eventsServices = new Services(request);
+  const response = await eventsServices.getEvents(token, {
+    search: searchTerm
+  });
+  
+  await ResponseHandler.validateSearchResults(response, searchTerm);
 
 });
 
