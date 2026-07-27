@@ -11,8 +11,14 @@ export class Client
         return await this.request.post('https://api.eventhub.rahulshettyacademy.com/api/auth/register',
             {
                 data: payload
-            }
-        );
+            });
+    }
+
+    async login(payload: AuthPayload){
+        return await this.request.post('https://api.eventhub.rahulshettyacademy.com/api/auth/login',
+            {
+                data: payload
+            });
     }
 
 }

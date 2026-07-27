@@ -13,4 +13,8 @@ export class Services
     async registerUser(payload: AuthPayload){
         return await this.client.register(payload);
     }
+
+    async userLogin(payload: AuthPayload){
+        return await this.client.login(payload);
+    }
 }
