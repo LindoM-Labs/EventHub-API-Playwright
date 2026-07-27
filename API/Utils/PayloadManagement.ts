@@ -4,7 +4,7 @@ export class PayloadManagement
 {
     getCreateOrCheckUserPayload()
     {
-        return new AuthPayload("lizwi@gmail.com", "lizwi24!");
+        return new AuthPayload("zukisa@gmail.com", "maka05!");
     }
 
     getInvalidEmailPayload()
@@ -29,5 +29,26 @@ export class PayloadManagement
     getEmptyCredentialsPayload(){
         return new AuthPayload("", "");
     }
+
+    getValidLoginCredentialsPayload(){
+        return new AuthPayload("sinazomatakane@gmail.com", "Nhanha18!");
+    }
+
+    getWrongPasswordPayload(){
+        return new AuthPayload("sinazomatakane@gmail.com", "Nhanha1");
+    }
+
+    getWrongEmailPayload(){
+        return new AuthPayload("sinazomata@gmail.com", "Nhanha18!");
+    }
+
+    getNonExistingUserPayload(){
+        return new AuthPayload("zukisa@gmail.com", "makanda05!");
+    }
+
+    getEmptyLoginCredentilsPayload(){
+        return new AuthPayload("", "");
+    }
+
     
 }
