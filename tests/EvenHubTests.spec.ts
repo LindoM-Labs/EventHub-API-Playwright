@@ -7,7 +7,7 @@ let token: string;
 
 export async function getToken(request: APIRequestContext ): Promise<string>{
   const authServices = new Services(request);
-  const loginCredentialsPayload = new PayloadManagement().getValidLoginCredentialsPayload();
+  const loginCredentialsPayload = PayloadManagement.getPayload("validLogin");
   const response = await authServices.userLogin(loginCredentialsPayload);
   const jsonResponse = await response.json();
   return jsonResponse.token;
@@ -16,7 +16,7 @@ export async function getToken(request: APIRequestContext ): Promise<string>{
 
 test('@auth Create new User test', async ({ request }) => {
   const authServices = new Services(request);
-  const newUserPayload = new PayloadManagement().getCreateOrCheckUserPayload();
+  const newUserPayload = PayloadManagement.getPayload("createUser");
   const response = await authServices.registerUser(newUserPayload);
   
 
@@ -26,7 +26,7 @@ test('@auth Create new User test', async ({ request }) => {
 
 test('@auth Validate Existing user test', async ({ request }) => {
   const authServices = new Services(request);
-  const existingUserPayload = new PayloadManagement().getCreateOrCheckUserPayload();
+  const existingUserPayload = PayloadManagement.getPayload("validLogin");
   const response = await authServices.registerUser(existingUserPayload);
   
 
@@ -36,7 +36,7 @@ test('@auth Validate Existing user test', async ({ request }) => {
 
 test('@auth Invalid email test', async ({ request }) => {
   const authServices = new Services(request);
-  const invalidEmailPayload = new PayloadManagement().getInvalidEmailPayload();
+  const invalidEmailPayload = PayloadManagement.getPayload("invalidEmail");
   const response = await authServices.registerUser(invalidEmailPayload);
   
 
@@ -46,7 +46,7 @@ test('@auth Invalid email test', async ({ request }) => {
 
 test('@auth Empty email test', async ({ request }) => {
   const authServices = new Services(request);
-  const emptyEmailPayload = new PayloadManagement().getEmptyEmailPayload();
+  const emptyEmailPayload = PayloadManagement.getPayload("emptyEmail");
   const response = await authServices.registerUser(emptyEmailPayload);
   
 
@@ -56,7 +56,7 @@ test('@auth Empty email test', async ({ request }) => {
 
 test('@auth Empty password test', async ({ request }) => {
   const authServices = new Services(request);
-  const emptyPasswordPayload = new PayloadManagement().getEmptyPasswordPayload();
+  const emptyPasswordPayload = PayloadManagement.getPayload("emptyPassword");
   const response = await authServices.registerUser(emptyPasswordPayload);
   
 
@@ -66,7 +66,7 @@ test('@auth Empty password test', async ({ request }) => {
 
 test('@auth Invalid password test', async ({ request }) => {
   const authServices = new Services(request);
-  const invalidPasswordPayload = new PayloadManagement().getEmptyPasswordPayload();
+  const invalidPasswordPayload = PayloadManagement.getPayload("invalidPassword");
   const response = await authServices.registerUser(invalidPasswordPayload);
   
 
@@ -76,7 +76,7 @@ test('@auth Invalid password test', async ({ request }) => {
 
 test('@auth Invalid Credentials test', async ({ request }) => {
   const authServices = new Services(request);
-  const emptyCredentialsPayload = new PayloadManagement().getEmptyCredentialsPayload();
+  const emptyCredentialsPayload = PayloadManagement.getPayload("invalidLogin");
   const response = await authServices.registerUser(emptyCredentialsPayload);
   
 
@@ -86,7 +86,7 @@ test('@auth Invalid Credentials test', async ({ request }) => {
 
 test('@auth Login Valid Credentials test', async ({ request }) => {
   const authServices = new Services(request);
-  const loginCredentialsPayload = new PayloadManagement().getValidLoginCredentialsPayload();
+  const loginCredentialsPayload = PayloadManagement.getPayload("validLogin");
   const response = await authServices.userLogin(loginCredentialsPayload);
 
 
@@ -96,7 +96,7 @@ test('@auth Login Valid Credentials test', async ({ request }) => {
 
 test('@auth Wrong Password test', async ({ request }) => {
   const authServices = new Services(request);
-  const wrongPasswordPayload = new PayloadManagement().getWrongPasswordPayload();
+  const wrongPasswordPayload = PayloadManagement.getPayload("wrongPassword");
   const response = await authServices.userLogin(wrongPasswordPayload);
   
 
@@ -106,7 +106,7 @@ test('@auth Wrong Password test', async ({ request }) => {
 
 test('@auth Wrong Email test', async ({ request }) => {
   const authServices = new Services(request);
-  const wrongEmailPayload = new PayloadManagement().getWrongEmailPayload();
+  const wrongEmailPayload = PayloadManagement.getPayload("wrongEmail");
   const response = await authServices.userLogin(wrongEmailPayload);
   
 
@@ -116,7 +116,7 @@ test('@auth Wrong Email test', async ({ request }) => {
 
 test('@auth Non Existing User Credentials test', async ({ request }) => {
   const authServices = new Services(request);
-  const nonExistingPayload = new PayloadManagement().getNonExistingUserPayload();
+  const nonExistingPayload = PayloadManagement.getPayload("nonExistingUser");
   const response = await authServices.userLogin(nonExistingPayload);
   
 
@@ -126,7 +126,7 @@ test('@auth Non Existing User Credentials test', async ({ request }) => {
 
 test('@auth Empty Login Credentials test', async ({ request }) => {
   const authServices = new Services(request);
-  const emptyLoginCredentialsPayload = new PayloadManagement().getEmptyLoginCredentilsPayload();
+  const emptyLoginCredentialsPayload = PayloadManagement.getPayload("emptyCredentials");
   const response = await authServices.userLogin(emptyLoginCredentialsPayload);
   
 
