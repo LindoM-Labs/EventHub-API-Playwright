@@ -31,6 +31,7 @@ export class Client
         }
     ){
        const queryParams = new URLSearchParams();
+   
 
        if(filters?.city){
         queryParams.append('city',filters.city);
