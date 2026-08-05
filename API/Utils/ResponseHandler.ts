@@ -121,7 +121,105 @@ export class ResponseHandler
             )
         ).toBeTruthy();
 
+    }
+     static async invalidateSearchResults(response: APIResponse){
+        expect(response.status()).toBe(200);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeTruthy();
 
+        expect(Number(jsonResponse.pagination.total)).toBe(0);
 
     }
+
+    static async eventInvalidFields(response: APIResponse){
+        expect(response.status()).toBe(400);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.error).toBe("Validation failed");
+    }
+
+    static async eventEmptyTitle(response: APIResponse){
+        expect(response.status()).toBe(400);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.details[0].message).toBe("Title is required");
+    }
+
+    static async eventEmptyCategory(response: APIResponse){
+        expect(response.status()).toBe(400);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.details[0].message).toBe("Category is required");
+    }
+
+    static async eventEmptyVenue(response: APIResponse){
+        expect(response.status()).toBe(400);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.details[0].message).toBe("Venue is required");
+    }
+    
+    static async eventEmptyCity(response: APIResponse){
+        expect(response.status()).toBe(400);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.details[0].message).toBe("City is required");
+    }
+
+    static async eventPastDate(response: APIResponse){
+    expect(response.status()).toBe(400);
+    const jsonResponse = await response.json();
+    expect(jsonResponse.success).toBeFalsy();
+    expect(jsonResponse.details[0].message).toBe("Event date must be in the future");
+    }
+
+    static async eventInvalidDate(response: APIResponse){
+        expect(response.status()).toBe(400);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.details[0].message).toBe("Event date must be a valid ISO 8601 date");
+    }
+
+    static async eventEmptyDate(response: APIResponse){
+        expect(response.status()).toBe(400);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.details[0].message).toBe("Event date is required");
+    }
+
+    static async eventEmptyPrice(response: APIResponse){
+        expect(response.status()).toBe(400);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.details[0].message).toBe("Price is required");
+    }
+
+    static async eventNegativePrice(response: APIResponse){
+    expect(response.status()).toBe(400);
+    const jsonResponse = await response.json();
+    expect(jsonResponse.success).toBeFalsy();
+    expect(jsonResponse.details[0].message).toBe("Price must be a non-negative number");
+    }
+
+    static async eventEmptySeats(response: APIResponse){
+    expect(response.status()).toBe(400);
+    const jsonResponse = await response.json();
+    expect(jsonResponse.success).toBeFalsy();
+    expect(jsonResponse.details[0].message).toBe("Total seats is required");
+    }
+    
+    static async eventNegativeSeats(response: APIResponse){
+    expect(response.status()).toBe(400);
+    const jsonResponse = await response.json();
+    expect(jsonResponse.success).toBeFalsy();
+    expect(jsonResponse.details[0].message).toBe("Total seats must be a positive integer");
+    }
+
+    static async eventCreated(response: APIResponse){
+    expect(response.status()).toBe(201);
+    const jsonResponse = await response.json();
+    expect(jsonResponse.success).toBeTruthy();
+    expect(jsonResponse.message).toBe("Event created successfully");
+    }
+
 }

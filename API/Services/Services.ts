@@ -1,6 +1,7 @@
 import { APIRequestContext } from "@playwright/test";
 import { Client } from "../Clients/Client";
 import { AuthPayload } from "../Models/AuthPayload";
+import { EventPayload } from "../Models/EventPayload";
 
 export class Services
 {
@@ -29,4 +30,8 @@ export class Services
     ) {
         return await this.client.listAllEvents(token, filters);
       }
+    
+    async createEvent(token: string, payload: any){
+        return await this.client.createEvent(token, payload);
+    }
 }
