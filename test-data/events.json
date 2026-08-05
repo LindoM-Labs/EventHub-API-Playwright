@@ -1,0 +1,145 @@
+{
+    "eventMissingData":{
+         "title": "",
+        "description": "",
+        "category": "",
+        "venue": "",
+        "city": "",
+        "eventDate": "",
+        "price": 1500,
+        "totalSeats": 500,
+        "imageUrl": ""
+    },
+    "emptyTitle":{
+        "title": "",
+        "description": "3 days of music and fun",
+        "category": "Festival",
+        "venue": "Mumbai International Centre",
+        "city": "Mumbai",
+        "eventDate": "2026-10-10T09:00:00.000Z",
+        "price": 500,
+        "totalSeats": 500,
+        "imageUrl": "https://example.com/banner.jpg"
+    },
+    "emptyCategory": {
+        "title": "Music Festival",
+        "description": "3 days of music and fun",
+        "category": "",
+        "venue": "Mumbai International Centre",
+        "city": "Mumbai",
+        "eventDate": "2026-10-10T09:00:00.000Z",
+        "price": 500,
+        "totalSeats": 500,
+        "imageUrl": "https://example.com/banner.jpg"
+    },
+    "emptyVenue": {
+        "title": "Music Festival",
+        "description": "3 days of music and fun",
+        "category": "Festival",
+        "venue": "",
+        "city": "Mumbai",
+        "eventDate": "2026-10-10T09:00:00.000Z",
+        "price": 500,
+        "totalSeats": 500,
+        "imageUrl": "https://example.com/banner.jpg"
+    },
+    "emptyCity": {
+        "title": "Music Festival",
+        "description": "3 days of music and fun",
+        "category": "Festival",
+        "venue": "Mumbai International Centre",
+        "city": "",
+        "eventDate": "2026-10-10T09:00:00.000Z",
+        "price": 500,
+        "totalSeats": 500,
+        "imageUrl": "https://example.com/banner.jpg"
+    },
+    "pastDate": {
+        "title": "Music Festival",
+        "description": "3 days of music and fun",
+        "category": "Festival",
+        "venue": "Mumbai International Centre",
+        "city": "Mumbai",
+        "eventDate": "2020-10-10T09:00:00.000Z",
+        "price": 500,
+        "totalSeats": 500,
+        "imageUrl": "https://example.com/banner.jpg"
+    },
+    "invalidDate" :{
+        "title": "Music Festival",
+        "description": "3 days of music and fun",
+        "category": "Festival",
+        "venue": "Mumbai International Centre",
+        "city": "Mumbai",
+        "eventDate": "invalid-date-format",
+        "price": 500,
+        "totalSeats": 500,
+        "imageUrl": "https://example.com/banner.jpg"
+    },
+    "emptyDate": {
+        "title": "Music Festival",
+        "description": "3 days of music and fun",
+        "category": "Festival",
+        "venue": "Mumbai International Centre",
+        "city": "Mumbai",
+        "eventDate": "",
+        "price": 500,
+        "totalSeats": 500,
+        "imageUrl": "https://example.com/banner.jpg"
+    },
+    "emptyPrice": {
+        "title": "Music Festival",
+        "description": "3 days of music and fun",
+        "category": "Festival",
+        "venue": "Mumbai International Centre",
+        "city": "Mumbai",
+        "eventDate": "2026-10-10T09:00:00.000Z",
+        "price": null,
+        "totalSeats": 500,
+        "imageUrl": "https://example.com/banner.jpg"
+    },
+     "negativePrice": {
+        "title": "Music Festival",
+        "description": "3 days of music and fun",
+        "category": "Festival",
+        "venue": "Mumbai International Centre",
+        "city": "Mumbai",
+        "eventDate": "2026-10-10T09:00:00.000Z",
+        "price": -100,
+        "totalSeats": 500,
+        "imageUrl": "https://example.com/banner.jpg"
+    },
+    "emptyTotalSeats": {
+        "title": "Music Festival",
+        "description": "3 days of music and fun",
+        "category": "Festival",
+        "venue": "Mumbai International Centre",
+        "city": "Mumbai",
+        "eventDate": "2026-10-10T09:00:00.000Z",
+        "price": 500,
+        "totalSeats": null,
+        "imageUrl": "https://example.com/banner.jpg"
+    },
+     "totalSeatsNegativeInteger": {
+        "title": "Music Festival",
+        "description": "3 days of music and fun",
+        "category": "Festival",
+        "venue": "Mumbai International Centre",
+        "city": "Mumbai",
+        "eventDate": "2026-10-10T09:00:00.000Z",
+        "price": 500,
+        "totalSeats": 0,
+        "imageUrl": "https://example.com/banner.jpg"
+    },
+    "createEventWithValidData": {
+        "title": "Music Festival",
+        "description": "3 days of music and fun",
+        "category": "Festival",
+        "venue": "Mumbai International Centre",
+        "city": "Mumbai",
+        "eventDate": "2026-10-10T09:00:00.000Z",
+        "price": 500,
+        "totalSeats": 500,
+        "imageUrl": "https://example.com/banner.jpg"
+    }
+}

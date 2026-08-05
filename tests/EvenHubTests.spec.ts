@@ -1,7 +1,6 @@
 import { APIRequestContext, test } from '@playwright/test';
 import { PayloadManagement } from '../API/Utils/PayloadManagement';
-
-import {Services} from '../API/Services/Services';
+import {Services} from '../API/Services/Services';    
 import { ResponseHandler } from '../API/Utils/ResponseHandler';
 let token: string;
 
@@ -16,8 +15,8 @@ export async function getToken(request: APIRequestContext ): Promise<string>{
 
 test('@auth Create new User test', async ({ request }) => {
   const authServices = new Services(request);
-  const newUserPayload = PayloadManagement.getPayload("createUser");
-  const response = await authServices.registerUser(newUserPayload);
+  const payload = PayloadManagement.getPayload("createUser");
+  const response = await authServices.registerUser(payload);
   
 
   await ResponseHandler.verifyNewUserSuccess(response);
@@ -26,8 +25,8 @@ test('@auth Create new User test', async ({ request }) => {
 
 test('@auth Validate Existing user test', async ({ request }) => {
   const authServices = new Services(request);
-  const existingUserPayload = PayloadManagement.getPayload("validLogin");
-  const response = await authServices.registerUser(existingUserPayload);
+  const payload = PayloadManagement.getPayload("validLogin");
+  const response = await authServices.registerUser(payload);
   
 
   await ResponseHandler.validateExistingUser(response);
@@ -36,8 +35,8 @@ test('@auth Validate Existing user test', async ({ request }) => {
 
 test('@auth Invalid email test', async ({ request }) => {
   const authServices = new Services(request);
-  const invalidEmailPayload = PayloadManagement.getPayload("invalidEmail");
-  const response = await authServices.registerUser(invalidEmailPayload);
+  const payload = PayloadManagement.getPayload("invalidEmail");
+  const response = await authServices.registerUser(payload);
   
 
   await ResponseHandler.validateInvalidEmail(response);
@@ -46,8 +45,8 @@ test('@auth Invalid email test', async ({ request }) => {
 
 test('@auth Empty email test', async ({ request }) => {
   const authServices = new Services(request);
-  const emptyEmailPayload = PayloadManagement.getPayload("emptyEmail");
-  const response = await authServices.registerUser(emptyEmailPayload);
+  const payload = PayloadManagement.getPayload("emptyEmail");
+  const response = await authServices.registerUser(payload);
   
 
   await ResponseHandler.validateEmptyEmail(response);
@@ -56,8 +55,8 @@ test('@auth Empty email test', async ({ request }) => {
 
 test('@auth Empty password test', async ({ request }) => {
   const authServices = new Services(request);
-  const emptyPasswordPayload = PayloadManagement.getPayload("emptyPassword");
-  const response = await authServices.registerUser(emptyPasswordPayload);
+  const payload = PayloadManagement.getPayload("emptyPassword");
+  const response = await authServices.registerUser(payload);
   
 
   await ResponseHandler.validateEmptyPassword(response);
@@ -66,8 +65,8 @@ test('@auth Empty password test', async ({ request }) => {
 
 test('@auth Invalid password test', async ({ request }) => {
   const authServices = new Services(request);
-  const invalidPasswordPayload = PayloadManagement.getPayload("invalidPassword");
-  const response = await authServices.registerUser(invalidPasswordPayload);
+  const payload = PayloadManagement.getPayload("invalidPassword");
+  const response = await authServices.registerUser(payload);
   
 
   await ResponseHandler.validateInvalidPassword(response);
@@ -76,8 +75,8 @@ test('@auth Invalid password test', async ({ request }) => {
 
 test('@auth Invalid Credentials test', async ({ request }) => {
   const authServices = new Services(request);
-  const emptyCredentialsPayload = PayloadManagement.getPayload("invalidLogin");
-  const response = await authServices.registerUser(emptyCredentialsPayload);
+  const payload = PayloadManagement.getPayload("invalidLogin");
+  const response = await authServices.registerUser(payload);
   
 
   await ResponseHandler.validateEmptyCredentials(response);
@@ -86,8 +85,8 @@ test('@auth Invalid Credentials test', async ({ request }) => {
 
 test('@auth Login Valid Credentials test', async ({ request }) => {
   const authServices = new Services(request);
-  const loginCredentialsPayload = PayloadManagement.getPayload("validLogin");
-  const response = await authServices.userLogin(loginCredentialsPayload);
+  const payload = PayloadManagement.getPayload("validLogin");
+  const response = await authServices.userLogin(payload);
 
 
   await ResponseHandler.validateLogin(response);
@@ -96,8 +95,8 @@ test('@auth Login Valid Credentials test', async ({ request }) => {
 
 test('@auth Wrong Password test', async ({ request }) => {
   const authServices = new Services(request);
-  const wrongPasswordPayload = PayloadManagement.getPayload("wrongPassword");
-  const response = await authServices.userLogin(wrongPasswordPayload);
+  const payload = PayloadManagement.getPayload("wrongPassword");
+  const response = await authServices.userLogin(payload);
   
 
   await ResponseHandler.invalidateLogin(response);
@@ -106,8 +105,8 @@ test('@auth Wrong Password test', async ({ request }) => {
 
 test('@auth Wrong Email test', async ({ request }) => {
   const authServices = new Services(request);
-  const wrongEmailPayload = PayloadManagement.getPayload("wrongEmail");
-  const response = await authServices.userLogin(wrongEmailPayload);
+  const payload = PayloadManagement.getPayload("wrongEmail");
+  const response = await authServices.userLogin(payload);
   
 
   await ResponseHandler.invalidateLogin(response);
@@ -116,8 +115,8 @@ test('@auth Wrong Email test', async ({ request }) => {
 
 test('@auth Non Existing User Credentials test', async ({ request }) => {
   const authServices = new Services(request);
-  const nonExistingPayload = PayloadManagement.getPayload("nonExistingUser");
-  const response = await authServices.userLogin(nonExistingPayload);
+  const payload = PayloadManagement.getPayload("nonExistingUser");
+  const response = await authServices.userLogin(payload);
   
 
   await ResponseHandler.invalidateLogin(response);
@@ -126,8 +125,8 @@ test('@auth Non Existing User Credentials test', async ({ request }) => {
 
 test('@auth Empty Login Credentials test', async ({ request }) => {
   const authServices = new Services(request);
-  const emptyLoginCredentialsPayload = PayloadManagement.getPayload("emptyCredentials");
-  const response = await authServices.userLogin(emptyLoginCredentialsPayload);
+  const payload = PayloadManagement.getPayload("emptyCredentials");
+  const response = await authServices.userLogin(payload);
   
 
   await ResponseHandler.validateEmptyCredentials(response);
@@ -182,6 +181,159 @@ test('@EventManagement Get Events by Search test', async ({ request }) => {
   await ResponseHandler.validateSearchResults(response, searchTerm);
 
 });
+test('@EventManagement Invalid Search Term test', async ({ request }) => {
+  
+  token = await getToken(request);
+  const searchTerm = 'Grrr';
+  const eventsServices = new Services(request);
+  const response = await eventsServices.getEvents(token, {
+    search: searchTerm
+  });
+  
+  await ResponseHandler.invalidateSearchResults(response);
 
+});
+test('@EventManagement Create New Event Invalid Fields test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("eventMissingData");
+  const response = await eventsServices.createEvent(token, payload);
+  
+  await ResponseHandler.eventInvalidFields(response);
 
+});
 
+test('@EventManagement Create New Event Empty Title test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("emptyTitle");
+  const response = await eventsServices.createEvent(token, payload);
+  
+  await ResponseHandler.eventEmptyTitle(response);
+
+});
+
+test('@EventManagement Create New Event Empty Category test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("emptyCategory");
+  const response = await eventsServices.createEvent(token, payload);
+  
+  await ResponseHandler.eventEmptyCategory(response);
+
+});
+
+test('@EventManagement Create New Event Empty Venue test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("emptyVenue");
+  const response = await eventsServices.createEvent(token, payload);
+  
+  await ResponseHandler.eventEmptyVenue(response);
+
+});
+
+test('@EventManagement Create New Event Empty City test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("emptyCity");
+  const response = await eventsServices.createEvent(token, payload);
+  
+  await ResponseHandler.eventEmptyCity(response);
+
+});
+
+test('@EventManagement Create New Event Past Date test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("pastDate");
+  const response = await eventsServices.createEvent(token, payload);
+  
+  await ResponseHandler.eventPastDate(response);
+
+});
+
+test('@EventManagement Create New Event Invalid Date test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("invalidDate");
+  const response = await eventsServices.createEvent(token, payload);
+  
+  await ResponseHandler.eventInvalidDate(response);
+
+});
+
+test('@EventManagement Create New Event Empty Date test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("emptyDate");
+  const response = await eventsServices.createEvent(token, payload);
+  
+  await ResponseHandler.eventEmptyDate(response);
+
+});
+
+test('@EventManagement Create New Event Null Price test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("emptyPrice");
+  const response = await eventsServices.createEvent(token, payload);
+ 
+  await ResponseHandler.eventEmptyPrice(response);
+
+});
+
+test('@EventManagement Create New Event Negative Price test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("negativePrice");
+  const response = await eventsServices.createEvent(token, payload);
+  
+  await ResponseHandler.eventNegativePrice(response);
+});
+
+test('@EventManagement Create New Event Empty Seats test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("emptyTotalSeats");
+  const response = await eventsServices.createEvent(token, payload);
+  
+  await ResponseHandler.eventEmptySeats(response);
+});
+
+test('@EventManagement Create New Event Negative Seats test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("totalSeatsNegativeInteger");
+  const response = await eventsServices.createEvent(token, payload);
+  
+  await ResponseHandler.eventNegativeSeats(response);
+});
+
+test('@EventManagement Create New Event test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("createEventWithValidData");
+  const response = await eventsServices.createEvent(token, payload);
+  
+  await ResponseHandler.eventCreated(response);
+});
+
+let eventId = '89346';
+
+test('@EventManagement Get Even By ID', async({request}) => {
+   token = await getToken(request);
+   const eventsServices = new Services(request);
+   const response = await eventsServices.getEventById(token, eventId);
+
+   await ResponseHandler.getEventById(response, eventId);
+});
+
+test('@EventManagement Get Even By Incorrect ID', async({request}) => {
+   token = await getToken(request);
+   let incorrectEventId =  eventId.slice(2);
+   const eventsServices = new Services(request);
+   const response = await eventsServices.getEventById(token, eventId.slice(2));
+
+   await ResponseHandler.getEventByIncorrectId(response, incorrectEventId);
+});

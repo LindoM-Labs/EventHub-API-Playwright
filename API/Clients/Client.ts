@@ -1,5 +1,6 @@
 import {APIRequestContext} from '@playwright/test';
 import { AuthPayload } from '../Models/AuthPayload';
+import { EventPayload } from '../Models/EventPayload';
 
 export class Client
 {
@@ -59,6 +60,30 @@ export class Client
                         }
             });
                 
+    }
+
+    async getEventById(token: string, eventId: string){
+        return await this.request.get(`https://api.eventhub.rahulshettyacademy.com/api/events/${eventId}`,
+            {
+                headers:
+                        {
+                            'Content-Type': 'application/json',
+                             Authorization: `Bearer ${token}`
+                        }
+            });
+    }
+    
+
+    async createEvent(token: string, payload: EventPayload){
+        return await this.request.post('https://api.eventhub.rahulshettyacademy.com/api/events',
+            {
+                headers:
+                        {
+                            'Content-Type': 'application/json',
+                             Authorization: `Bearer ${token}`   
+                        },
+                data: payload
+            });
     }
     
 

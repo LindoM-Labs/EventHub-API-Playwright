@@ -8,10 +8,10 @@ export class EventPayload{
         public venue: string,
         public city: string,
         public eventDate: string,
-        public price: Number,
-        public totalSeats: Number,
+        public price: number | null,
+        public totalSeats: number | null,
         public description?: string,
-        public imageUr?: string
+        public imageUrl?: string
     ){}
 
 }
