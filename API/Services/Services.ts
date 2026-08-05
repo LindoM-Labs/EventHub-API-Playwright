@@ -34,4 +34,8 @@ export class Services
     async createEvent(token: string, payload: any){
         return await this.client.createEvent(token, payload);
     }
+
+    async getEventById(token: string, eventId: string){
+        return await this.client.getEventById(token, eventId);
+    }
 }

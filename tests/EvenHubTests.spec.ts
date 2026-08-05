@@ -1,6 +1,5 @@
 import { APIRequestContext, test } from '@playwright/test';
 import { PayloadManagement } from '../API/Utils/PayloadManagement';
-
 import {Services} from '../API/Services/Services';    
 import { ResponseHandler } from '../API/Utils/ResponseHandler';
 let token: string;
@@ -11,16 +10,6 @@ export async function getToken(request: APIRequestContext ): Promise<string>{
   const response = await authServices.userLogin(loginCredentialsPayload);
   const jsonResponse = await response.json();
   return jsonResponse.token;
-}
-
-export async function createFutureDate(daysAhead: number, hours: number, minutes: number): Promise<string> {
-  const currentDate = new Date();
-  currentDate.setDate(currentDate.getDate() + daysAhead);
-  currentDate.setHours( hours, minutes, 0, 0);
-
-  const pad = (n: any) => String(n).padStart(2, '0');
-  
-  return `${currentDate.getFullYear()}-${pad(currentDate.getMonth() + 1)}-${pad(currentDate.getDate())}T${pad(currentDate.getHours())}:${pad(currentDate.getMinutes())}`;
 }
 
 
@@ -328,4 +317,23 @@ test('@EventManagement Create New Event test', async ({ request }) => {
   const response = await eventsServices.createEvent(token, payload);
   
   await ResponseHandler.eventCreated(response);
+});
+
+let eventId = '89346';
+
+test('@EventManagement Get Even By ID', async({request}) => {
+   token = await getToken(request);
+   const eventsServices = new Services(request);
+   const response = await eventsServices.getEventById(token, eventId);
+
+   await ResponseHandler.getEventById(response, eventId);
+});
+
+test('@EventManagement Get Even By Incorrect ID', async({request}) => {
+   token = await getToken(request);
+   let incorrectEventId =  eventId.slice(2);
+   const eventsServices = new Services(request);
+   const response = await eventsServices.getEventById(token, eventId.slice(2));
+
+   await ResponseHandler.getEventByIncorrectId(response, incorrectEventId);
 });

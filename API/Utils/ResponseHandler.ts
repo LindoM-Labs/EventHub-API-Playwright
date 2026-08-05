@@ -222,4 +222,21 @@ export class ResponseHandler
     expect(jsonResponse.message).toBe("Event created successfully");
     }
 
+    static async getEventById(response: APIResponse, eventId: string){
+        expect(response.status()).toBe(200);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeTruthy();
+        expect(String(jsonResponse.data.id)).toBe(eventId);
+
+    }
+
+     static async getEventByIncorrectId(response: APIResponse, invalidEventId: string){
+        expect(response.status()).toBe(404);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.error).toBe(`Event with id ${invalidEventId} not found`);
+       
+
+    }
+
 }
