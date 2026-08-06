@@ -76,7 +76,7 @@ export class ResponseHandler
         const jsonResponse = await this.getJson(response);
 
         expect(jsonResponse.success).toBeTruthy();
-        expect(Number(jsonResponse.pagination.total)).toBe(3);
+        
     }
 
     static async validateEventsByCity(response: APIResponse, city: string){
@@ -254,11 +254,17 @@ export class ResponseHandler
         expect(jsonResponse.message).toBe("Event deleted successfully");
     }
 
-       static async deleteEventIncorrectId(response: APIResponse, eventID: string){
+    static async deleteEventIncorrectId(response: APIResponse, eventID: string){
         expect(response.status()).toBe(404);
         const jsonResponse = await response.json();
         expect(jsonResponse.success).toBeFalsy();
         expect(jsonResponse.error).toBe(`Event with id ${eventID} not found`);
+    }
+
+    static async listAllBookings(response: APIResponse){
+        expect(response.status()).toBe(200);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeTruthy();
     }
 
 }

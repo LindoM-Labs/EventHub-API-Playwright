@@ -319,7 +319,7 @@ test('@EventManagement Create New Event test', async ({ request }) => {
   await ResponseHandler.eventCreated(response);
 });
 
-let eventId = '89346';
+let eventId = '82936';
 
 test('@EventManagement Get Event By ID', async({request}) => {
    token = await getToken(request);
@@ -482,6 +482,15 @@ test('@EventManagement Delete Event By Incorrect ID', async({request}) => {
 
   await ResponseHandler.deleteEventIncorrectId(response, invalidEventID)
 
+
+});
+
+test('@Bookings List All Bookings', async({request}) => {
+  token = await getToken(request);
+  const bookingServices = new Services(request);
+  const response = await bookingServices.listAllBookings(token);
+
+  await ResponseHandler.listAllBookings(response);
 
 });
 

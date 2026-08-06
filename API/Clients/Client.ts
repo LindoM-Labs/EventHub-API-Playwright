@@ -1,22 +1,25 @@
 import {APIRequestContext} from '@playwright/test';
 import { AuthPayload } from '../Models/AuthPayload';
 import { EventPayload } from '../Models/EventPayload';
+import { URLBuilder } from '../Utils/URLBuilder';
 
 export class Client
 {
+
     constructor(
-        private readonly request: APIRequestContext
+        private readonly request: APIRequestContext,
+        private readonly urlBuilder: URLBuilder = new URLBuilder()
     ){}
 
     async register(payload: AuthPayload){
-        return await this.request.post('https://api.eventhub.rahulshettyacademy.com/api/auth/register',
+        return await this.request.post(this.urlBuilder.getRegisterEndpoint(),
             {
                 data: payload
             });
     }
 
     async login(payload: AuthPayload){
-        return await this.request.post('https://api.eventhub.rahulshettyacademy.com/api/auth/login',
+        return await this.request.post(this.urlBuilder.getLoginEndpoint(),
             {
                 data: payload
             });
@@ -47,8 +50,8 @@ export class Client
        }
 
        const url = queryParams.toString()
-                  ? `https://api.eventhub.rahulshettyacademy.com/api/events?${queryParams}`
-                  : 'https://api.eventhub.rahulshettyacademy.com/api/events';
+                  ? `${this.urlBuilder.getEventEndpoint()}?${queryParams}`
+                  : this.urlBuilder.getEventEndpoint();
 
         return await this.request.get(url,
             {
@@ -63,7 +66,7 @@ export class Client
     }
 
     async getEventById(token: string, eventId: string){
-        return await this.request.get(`https://api.eventhub.rahulshettyacademy.com/api/events/${eventId}`,
+        return await this.request.get(`${this.urlBuilder.getEventEndpoint()}/${eventId}`,
             {
                 headers:
                         {
@@ -75,7 +78,7 @@ export class Client
     
     
     async updateEventById(token: string, eventId: string, payload: EventPayload){
-        return await this.request.put(`https://api.eventhub.rahulshettyacademy.com/api/events/${eventId}`,
+        return await this.request.put(`${this.urlBuilder.getEventEndpoint()}/${eventId}`,
             {
                 headers:
                         {
@@ -88,7 +91,7 @@ export class Client
 
 
     async createEvent(token: string, payload: EventPayload){
-        return await this.request.post('https://api.eventhub.rahulshettyacademy.com/api/events',
+        return await this.request.post(this.urlBuilder.getEventEndpoint(),
             {
                 headers:
                         {
@@ -100,7 +103,7 @@ export class Client
     }
 
     async deleteEventById(token: string, eventId: string){
-        return await this.request.delete(`https://api.eventhub.rahulshettyacademy.com/api/events/${eventId}`,
+        return await this.request.delete(`${this.urlBuilder.getEventEndpoint()}/${eventId}`,
             {
                 headers:
                         {
@@ -109,6 +112,17 @@ export class Client
                         }
             });
     }
+
+    async listAllBookings(token: string){
+        return await this.request.get(this.urlBuilder.getBokingsEndpoint(),
+            {
+                headers:{
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}`
+                }
+
+            })
+        };
     
 
 }

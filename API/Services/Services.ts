@@ -46,4 +46,8 @@ export class Services
     async deleteEventById(token: string, eventId: string){
         return await this.client.deleteEventById(token, eventId);
     }
+
+    async listAllBookings(token: string){
+        return await this.client.listAllBookings(token);
+    }
 }
