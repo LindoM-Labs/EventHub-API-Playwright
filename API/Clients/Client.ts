@@ -73,6 +73,19 @@ export class Client
             });
     }
     
+    
+    async updateEventById(token: string, eventId: string, payload: EventPayload){
+        return await this.request.put(`https://api.eventhub.rahulshettyacademy.com/api/events/${eventId}`,
+            {
+                headers:
+                        {
+                            'Content-Type': 'application/json',
+                             Authorization: `Bearer ${token}`
+                        },
+                data: payload
+            });
+    }
+
 
     async createEvent(token: string, payload: EventPayload){
         return await this.request.post('https://api.eventhub.rahulshettyacademy.com/api/events',
@@ -83,6 +96,17 @@ export class Client
                              Authorization: `Bearer ${token}`   
                         },
                 data: payload
+            });
+    }
+
+    async deleteEventById(token: string, eventId: string){
+        return await this.request.delete(`https://api.eventhub.rahulshettyacademy.com/api/events/${eventId}`,
+            {
+                headers:
+                        {
+                            'Content-Type': 'application/json',
+                             Authorization: `Bearer ${token}`
+                        }
             });
     }
     

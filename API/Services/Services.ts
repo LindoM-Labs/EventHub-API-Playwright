@@ -38,4 +38,12 @@ export class Services
     async getEventById(token: string, eventId: string){
         return await this.client.getEventById(token, eventId);
     }
+
+    async updateEventById(token: string, eventId: string, payload: EventPayload){
+        return await this.client.updateEventById(token, eventId, payload);
+    }
+
+    async deleteEventById(token: string, eventId: string){
+        return await this.client.deleteEventById(token, eventId);
+    }
 }
