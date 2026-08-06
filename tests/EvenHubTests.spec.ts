@@ -321,7 +321,7 @@ test('@EventManagement Create New Event test', async ({ request }) => {
 
 let eventId = '89346';
 
-test('@EventManagement Get Even By ID', async({request}) => {
+test('@EventManagement Get Event By ID', async({request}) => {
    token = await getToken(request);
    const eventsServices = new Services(request);
    const response = await eventsServices.getEventById(token, eventId);
@@ -337,3 +337,152 @@ test('@EventManagement Get Even By Incorrect ID', async({request}) => {
 
    await ResponseHandler.getEventByIncorrectId(response, incorrectEventId);
 });
+
+test('@EventManagement Update Event Invalid Fields test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("eventMissingData");
+  const response = await eventsServices.updateEventById(token, eventId, payload);;
+  
+  await ResponseHandler.eventInvalidFields(response);
+
+});
+
+test('@EventManagement Update Event Empty Title test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("emptyTitle");
+  const response = await eventsServices.updateEventById(token, eventId, payload);
+  
+  await ResponseHandler.eventEmptyTitle(response);
+
+});
+
+test('@EventManagement Update Event Empty Category test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("emptyCategory");
+  const response = await eventsServices.updateEventById(token, eventId, payload);
+  
+  await ResponseHandler.eventEmptyCategory(response);
+
+});
+
+test('@EventManagement Update Event Empty Venue test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("emptyVenue");
+  const response = await eventsServices.updateEventById(token, eventId, payload);
+  
+  await ResponseHandler.eventEmptyVenue(response);
+
+});
+
+test('@EventManagement Update Event Empty City test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("emptyCity");
+  const response = await eventsServices.updateEventById(token, eventId, payload);
+  
+  await ResponseHandler.eventEmptyCity(response);
+
+});
+
+test('@EventManagement Update Event Past Date test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("pastDate");
+  const response = await eventsServices.updateEventById(token, eventId, payload);
+  
+  await ResponseHandler.eventPastDate(response);
+
+});
+
+test('@EventManagement Update Event Invalid Date test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("invalidDate");
+  const response = await eventsServices.updateEventById(token, eventId, payload);
+  
+  await ResponseHandler.eventInvalidDate(response);
+
+});
+
+test('@EventManagement Update Event Empty Date test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("emptyDate");
+  const response = await eventsServices.updateEventById(token, eventId, payload);
+  
+  await ResponseHandler.eventEmptyDate(response);
+
+});
+
+test('@EventManagement Update Event Null Price test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("emptyPrice");
+  const response = await eventsServices.updateEventById(token, eventId, payload);
+ 
+  await ResponseHandler.eventEmptyPrice(response);
+
+});
+
+test('@EventManagement Update Event Negative Price test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("negativePrice");
+  const response = await eventsServices.updateEventById(token, eventId, payload);
+  
+  await ResponseHandler.eventNegativePrice(response);
+});
+
+test('@EventManagement Update Event Empty Seats test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("emptyTotalSeats");
+  const response = await eventsServices.updateEventById(token, eventId, payload);
+  
+  await ResponseHandler.eventEmptySeats(response);
+});
+
+test('@EventManagement Update Event Negative Seats test', async ({ request }) => {
+  token = await getToken(request);
+  const eventsServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("totalSeatsNegativeInteger");
+  const response = await eventsServices.updateEventById(token, eventId, payload);
+  
+  await ResponseHandler.eventNegativeSeats(response);
+});
+
+test('@EventManagement Update Event By ID', async({request}) => {
+  token = await getToken(request);
+  const eventServices = new Services(request);
+  const payload = PayloadManagement.getEventPayload("updateEventByID");
+  const response = await eventServices.updateEventById(token, eventId, payload);
+
+  await ResponseHandler.updateEventByID(response , eventId)
+
+});
+
+test('@EventManagement Delete Event By ID', async({request}) => {
+  token = await getToken(request);
+  const eventServices = new Services(request);
+  const response = await eventServices.deleteEventById(token, eventId);
+
+  await ResponseHandler.deleteEventById(response)
+
+});
+
+test('@EventManagement Delete Event By Incorrect ID', async({request}) => {
+  token = await getToken(request);
+  const invalidEventID = eventId.slice(2);
+  const eventServices = new Services(request);
+  const response = await eventServices.deleteEventById(token, invalidEventID);
+
+  await ResponseHandler.deleteEventIncorrectId(response, invalidEventID)
+
+
+});
+
+

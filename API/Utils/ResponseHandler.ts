@@ -239,4 +239,26 @@ export class ResponseHandler
 
     }
 
+    static async updateEventByID(response: APIResponse, eventId: string){
+        expect(response.status()).toBe(200);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeTruthy();
+        expect(String(jsonResponse.data.id)).toBe(eventId);
+        expect(jsonResponse.message).toBe("Event updated successfully")
+    }
+
+    static async deleteEventById(response: APIResponse){
+        expect(response.status()).toBe(200);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeTruthy();
+        expect(jsonResponse.message).toBe("Event deleted successfully");
+    }
+
+       static async deleteEventIncorrectId(response: APIResponse, eventID: string){
+        expect(response.status()).toBe(404);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.error).toBe(`Event with id ${eventID} not found`);
+    }
+
 }
