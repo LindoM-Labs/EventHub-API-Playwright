@@ -1,0 +1,65 @@
+{
+    "invalidQuantity": {
+        "eventId": 89874,
+        "customerName": "Sinazo Matakane",
+        "customerEmail": "sinazomatakane@gmail.com",
+        "customerPhone": "0745587845",
+        "quantity": -1
+    },
+    "invalidEventId": {
+        "eventId": 999999999,
+        "customerName": "Sinazo Matakane",
+        "customerEmail": "sinazomatakane@gmail.com",
+        "customerPhone": "0745587845",
+        "quantity": 2
+    },
+    "quantityMoreThanTen":{
+        "eventId": 89874,
+        "customerName": "Sinazo Matakane",
+        "customerEmail": "sinazomatakane@gmail.com",
+        "customerPhone": "0745587845",
+        "quantity": 11
+    },
+    "missingName":{
+        "eventId": 89874,
+        "customerName": "",
+        "customerEmail": "sinazomatakane@gmail.com",
+        "customerPhone": "0745587845",
+        "quantity": 2
+    },
+    "missingEmail":{
+        "eventId": 89874,
+        "customerName": "Sinazo Matakane",
+        "customerEmail": "",
+        "customerPhone": "0745587845",
+        "quantity": 2
+    },
+    "invalidEmail":{
+        "eventId": 89874,
+        "customerName": "Sinazo Matakane",
+        "customerEmail": "invalidEmail",
+        "customerPhone": "0745587845",
+        "quantity": 2
+    },
+    "invalidName":{
+        "eventId": 89874,
+        "customerName": "S",
+        "customerEmail": "sinazomatakane@gmail.com",
+        "customerPhone": "0745587845",
+        "quantity": 0
+    },
+    "missingNameAndEmail":{
+        "eventId": 89874,
+        "customerName": "",
+        "customerEmail": "",
+        "customerPhone": "0745587845",
+        "quantity": 2
+    },
+    "createBookingWithValidData":{
+        "eventId": 89874,
+        "customerName": "Sinazo Matakane",
+        "customerEmail": "sinazomatakane@gmail.com",
+        "customerPhone": "0745587845",
+        "quantity": 2
+    }
+}
