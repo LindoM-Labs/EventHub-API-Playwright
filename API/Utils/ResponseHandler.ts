@@ -267,4 +267,103 @@ export class ResponseHandler
         expect(jsonResponse.success).toBeTruthy();
     }
 
+    static async createBooking(response: APIResponse){
+        expect(response.status()).toBe(201);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeTruthy();
+        expect(jsonResponse.message).toBe("Booking confirmed!");
+    }
+
+    static async getBookingById(response: APIResponse, bookingId: number){
+        expect(response.status()).toBe(200);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeTruthy();
+        expect(jsonResponse.data.id).toBe(bookingId);
+    }
+
+     static async getBookingByIncorrectId(response: APIResponse, bookingId: number){
+        expect(response.status()).toBe(404);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.error).toBe(`Booking with id ${bookingId} not found`);
+    }
+
+    static async getBookingByRefId(response: APIResponse, refId: string){
+        expect(response.status()).toBe(200);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeTruthy();
+        expect(jsonResponse.data.bookingRef).toBe(refId);
+    }
+
+   static async getBookingByIncorrectRefId(response: APIResponse, refId: string){
+        expect(response.status()).toBe(404);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.error).toBe(`Booking with reference "${refId}" not found`);
+    }
+
+    static async createBookingInvalidEventId(response: APIResponse, id: any){
+        expect(response.status()).toBe(404);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.error).toBe(`Event with id ${id} not found`);
+    }
+
+    static async createBookingInvalidEmail(response: APIResponse){
+        expect(response.status()).toBe(400);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.details[0].message).toBe("Customer email must be a valid email address");
+    }
+
+      static async createBookingMissingEmail(response: APIResponse){
+        expect(response.status()).toBe(400);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.details[0].message).toBe("Customer email is required");
+    }
+
+    static async createBookingMissingName(response: APIResponse){
+        expect(response.status()).toBe(400);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.details[0].message).toBe("Customer name is required");
+    }
+
+    static async createBookingInvalidName(response: APIResponse){
+        expect(response.status()).toBe(400);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.details[0].message).toBe("Customer name must be at least 2 characters");
+    }
+
+    static async createBookingMissingNameAndEmail(response: APIResponse){
+        expect(response.status()).toBe(400);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.details[0].message).toBe("Customer name is required");
+        expect(jsonResponse.details[2].message).toBe("Customer email is required");
+    }
+
+      static async createBookingInvalidQuantity(response: APIResponse){
+        expect(response.status()).toBe(400);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.details[0].message).toBe("Quantity must be an integer between 1 and 10");
+    }
+
+    static async deleteBookingByIncorrectId(response: APIResponse, bookingId: number){
+        expect(response.status()).toBe(404);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeFalsy();
+        expect(jsonResponse.error).toBe(`Booking with id ${bookingId} not found`);
+    }
+
+    static async deleteBookingByValidId(response: APIResponse){
+        expect(response.status()).toBe(200);
+        const jsonResponse = await response.json();
+        expect(jsonResponse.success).toBeTruthy();
+        expect(jsonResponse.message).toBe("Booking cancelled");
+    }
+
 }

@@ -26,7 +26,7 @@ export class URLBuilder
         return this.baseUrl + this.eventPath;
     }
 
-    getBokingsEndpoint(): string{
+    getBookingsEndpoint(): string{
         return this.baseUrl + this.bookingPath;
     }
 }

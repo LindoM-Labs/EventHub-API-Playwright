@@ -494,4 +494,144 @@ test('@Bookings List All Bookings', async({request}) => {
 
 });
 
+test('@Bookings Create New Booking', async({request}) => {
+  token = await getToken(request);
+  const newBookingService = new Services(request);
+  const payload = PayloadManagement.getBookingPayload("createBookingWithValidData");
+  const response = await newBookingService.createBooking(token, payload);
+
+  await ResponseHandler.createBooking(response);
+});
+
+test('@Bookings Create New Booking Invalid EventId', async({request}) => {
+  token = await getToken(request);
+  const bookingService = new Services(request);
+  const payload = PayloadManagement.getBookingPayload("invalidEventId");
+  const response = await bookingService.createBooking(token, payload);
+
+  await ResponseHandler.createBookingInvalidEventId(response, payload.eventId);
+});
+
+test('@Bookings Create New Booking Invalid Email', async({request}) => {
+  token = await getToken(request);
+  const bookingService = new Services(request);
+  const payload = PayloadManagement.getBookingPayload("invalidEmail");
+  const response = await bookingService.createBooking(token, payload);
+
+  await ResponseHandler.createBookingInvalidEmail(response);
+});
+
+test('@Bookings Create New Booking Missing Email', async({request}) => {
+  token = await getToken(request);
+  const bookingService = new Services(request);
+  const payload = PayloadManagement.getBookingPayload("missingEmail");
+  const response = await bookingService.createBooking(token, payload);
+
+  await ResponseHandler.createBookingMissingEmail(response);
+});
+
+test('@Bookings Create New Booking Missing Name', async({request}) => {
+  token = await getToken(request);
+  const bookingService = new Services(request);
+  const payload = PayloadManagement.getBookingPayload("missingName");
+  const response = await bookingService.createBooking(token, payload);
+
+  await ResponseHandler.createBookingMissingName(response);
+});
+
+test('@Bookings Create New Booking Invalid  number of charcters for Name', async({request}) => {
+  token = await getToken(request);
+  const bookingService = new Services(request);
+  const payload = PayloadManagement.getBookingPayload("invalidName");
+  const response = await bookingService.createBooking(token, payload);
+
+  await ResponseHandler.createBookingInvalidName(response);
+});
+
+test('@Bookings Create New Booking Missing Name and Email', async({request}) => {
+  token = await getToken(request);
+  const bookingService = new Services(request);
+  const payload = PayloadManagement.getBookingPayload("missingNameAndEmail");
+  const response = await bookingService.createBooking(token, payload);
+
+  await ResponseHandler.createBookingMissingNameAndEmail(response);
+});
+
+test('@Bookings Create New Booking Invalid Quantity', async({request}) => {
+  token = await getToken(request);
+  const bookingService = new Services(request);
+  const payload = PayloadManagement.getBookingPayload("invalidQuantity");
+  const response = await bookingService.createBooking(token, payload);
+
+  await ResponseHandler.createBookingInvalidQuantity(response);
+});
+
+test('@Bookings Create New Booking Quantity greater than 10', async({request}) => {
+  token = await getToken(request);
+  const bookingService = new Services(request);
+  const payload = PayloadManagement.getBookingPayload("quantityMoreThanTen");
+  const response = await bookingService.createBooking(token, payload);
+
+  await ResponseHandler.createBookingInvalidQuantity(response);
+});
+
+
+let bookingID = 113156;
+let bookingRefID = 'D-1N1E0T';
+
+test('@Bookings Get Booking By ID', async({request}) => {
+  token = await getToken(request);
+  const bookingService = new Services(request);
+  const response = await bookingService.getBookingByIdOrRef(token, { id: bookingID });
+
+  await ResponseHandler.getBookingById(response, bookingID);
+});
+
+test('@Bookings Get Booking By Incorrect ID', async({request}) => {
+  token = await getToken(request);
+  let invalidId =Number(String(bookingID).slice(0, -1));
+  const bookingService = new Services(request);
+  const response = await bookingService.getBookingByIdOrRef(token, { id: invalidId  });
+
+  await ResponseHandler.getBookingByIncorrectId(response, invalidId);
+});
+
+test('@Bookings Get Booking By Reference Code', async({request}) => {
+  token = await getToken(request);
+  const bookingService = new Services(request);
+  const response = await bookingService.getBookingByIdOrRef(token, { refId: bookingRefID });
+
+  await ResponseHandler.getBookingByRefId(response, bookingRefID);
+});
+
+test('@Bookings Get Booking By Incorrect Reference Code', async({request}) => {
+  token = await getToken(request);
+  let incorrectRef = bookingRefID.slice(0, -2);
+  const bookingService = new Services(request);
+  const response = await bookingService.getBookingByIdOrRef(token, { refId: incorrectRef });
+
+  await ResponseHandler.getBookingByIncorrectRefId(response, incorrectRef);
+});
+
+test('@Bookings Delete Booking By Incorrect ID', async({request}) => {
+  token = await getToken(request);
+  let incorrectID =  Number(String(bookingID).slice(0, -2));
+  const bookingService = new Services(request);
+  const response = await bookingService.deleteBookingById(token, incorrectID);
+
+  await ResponseHandler.deleteBookingByIncorrectId(response, incorrectID);
+});
+
+
+test('@Bookings Delete Booking By valid ID', async({request}) => {
+  token = await getToken(request);
+  const bookingService = new Services(request);
+  const response = await bookingService.deleteBookingById(token, bookingID);
+
+  await ResponseHandler.deleteBookingByValidId(response);
+});
+
+
+
+
 

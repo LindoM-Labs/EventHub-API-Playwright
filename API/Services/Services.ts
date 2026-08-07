@@ -2,6 +2,7 @@ import { APIRequestContext } from "@playwright/test";
 import { Client } from "../Clients/Client";
 import { AuthPayload } from "../Models/AuthPayload";
 import { EventPayload } from "../Models/EventPayload";
+import { BookingsPayload } from "../Models/BookingsPayload";
 
 export class Services
 {
@@ -50,4 +51,17 @@ export class Services
     async listAllBookings(token: string){
         return await this.client.listAllBookings(token);
     }
+
+    async createBooking(token: string, payload: BookingsPayload){
+        return await this.client.createBooking(token, payload);
+    }
+
+    async getBookingByIdOrRef(token: string, options: { id?: number; refId?: string }) {
+        return await this.client.getBookingByIdOrRef(token, options);
+    }
+
+    async deleteBookingById(token: string, bookingId: number){
+        return await this.client.deleteBookingById(token, bookingId);
+    }
+
 }
